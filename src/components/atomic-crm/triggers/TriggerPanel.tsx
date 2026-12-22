@@ -65,6 +65,19 @@ const SourceLink = ({ href }: { href: string | null }) =>
     </>
   ) : null;
 
+/** "Replied Dec 22 · List requested Dec 23 · Meeting Jan 5", or empty. */
+const outcomeText = (event: TriggerEvent) =>
+  [
+    event.replied ? `Replied ${formatDay(event.replied_on)}` : null,
+    event.list_requested
+      ? `List requested ${formatDay(event.list_requested_on)}`
+      : null,
+    event.meeting ? `Meeting ${formatDay(event.meeting_on)}` : null,
+  ]
+    .filter(Boolean)
+    .map((s) => (s as string).trim())
+    .join(" · ");
+
 const RepCardView = ({ card }: { card: RepCard }) => (
   <div className="rounded-md border p-3 flex flex-col gap-2">
     <div className="flex items-baseline justify-between gap-2">
@@ -258,6 +271,8 @@ export const TriggerPanel = () => {
             ? ` (${lead.email_status.replace(/_/g, "-")})`
             : null}
         </Field>
+        <Field label="Email 1 subject">{event.email_1_subject}</Field>
+        <Field label="Outcome">{outcomeText(event)}</Field>
         {event.asset_url ? (
           <Field label="One-pager">
             <a
