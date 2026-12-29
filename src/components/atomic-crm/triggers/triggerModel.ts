@@ -41,8 +41,13 @@ export interface TriggerEvent extends RaRecord {
   next_action: string | null;
   next_action_date: string | null;
   asset_url: string | null;
+  email_1_subject: string | null;
   replied: boolean;
+  replied_on: string | null;
+  list_requested: boolean;
+  list_requested_on: string | null;
   meeting: boolean;
+  meeting_on: string | null;
   day_count: number | null;
   window_status: WindowStatus;
   last_contact: string | null;
