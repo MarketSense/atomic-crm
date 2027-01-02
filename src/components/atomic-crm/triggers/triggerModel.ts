@@ -1,10 +1,10 @@
 import type { Identifier, RaRecord } from "ra-core";
 
 /**
- * Rehearsal flag. Until switch day, Notion is still the system of record for
- * MarketSense leads: Trigger Desk only shadows it. Flip to false on switch day.
+ * Rehearsal flag. Until switch day (Sat Jan 2, 2027), Notion was the system of record for
+ * MarketSense leads. Now false: Trigger Desk is the record. True brings the banner back.
  */
-export const NOTION_IS_RECORD = true;
+export const NOTION_IS_RECORD = false;
 
 export type TriggerStage =
   | "needs_check"
